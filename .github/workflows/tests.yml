@@ -24,6 +24,11 @@ jobs:
       - run: composer require "illuminate/contracts:${{ matrix.laravel }}" --no-interaction --no-update
       - run: composer update --prefer-dist --no-interaction
       - run: vendor/bin/phpunit
+      - name: phpunit (immutable dates)
+        if: matrix.php == '8.4' && matrix.laravel == '13.*'
+        run: vendor/bin/phpunit
+        env:
+          FILAMENT_TEST_IMMUTABLE_DATES: '1'
 
   lowest-filament:
     # The plugin reads Filament internals (summary markup, getTableSummarySelectedState(),
