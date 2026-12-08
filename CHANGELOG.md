@@ -2,6 +2,11 @@
 
 All notable changes to `asignua/filament-group-summaries` are documented here.
 
+## v1.3.1 - 2026-12-08
+
+- Requires Filament ^5.12.1. Earlier 5.x releases are affected by Filament security advisories (published 2026-11-21 and 2026-11-28), and Composer now refuses to install them, so the lower bound is raised to the first patched release.
+- The test suite also runs with immutable dates (extra CI step).
+
 ## v1.3.0 - 2026-11-24
 
 - Requires Filament ^5.12 (was ^5.11.2): Filament 5.12 moved the table markup from `index.blade.php` into PHP concerns, so the internals test now targets that. Stay on v1.2.0 for Filament 5.11 and older.
